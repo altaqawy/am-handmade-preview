@@ -1,0 +1,80 @@
+:root{--cream:#fff5e7;--port:#51090e;--header:clamp(56px,4.25vw,78px)}
+header{padding-inline:2.45vw;box-shadow:none;letter-spacing:0;color:#42060b;text-transform:none}
+header nav{font-size:clamp(.925rem,1.23vw,1.45rem);gap:3vw}
+header .brand{font-size:clamp(1.14rem,1.75vw,2.15rem);letter-spacing:-.027em}
+header .action{border-radius:99px;font-size:clamp(.86rem,1.18vw,1.35rem);letter-spacing:0;text-transform:none;padding:.46em 1.14em}
+.tools{gap:2.4vw}
+#lang{font-size:clamp(.92rem,1.2vw,1.35rem)}
+#showcase{position:relative;isolation:isolate;height:clamp(510px,var(--screen),65vw);display:flex;flex-direction:column;background:var(--cream);color:#45050a}
+#showcase h1{display:grid;place-content:center;margin:0 2.3vw;height:min(10.2vw,21%);line-height:1;font-size:13vw;letter-spacing:-.027em;text-align:center;white-space:nowrap;overflow:hidden}
+#showcase h1 span{display:block;width:max-content;transform-origin:center;position:relative;top:-.065em}
+html[lang=ar] #showcase h1{font-size:15vw;letter-spacing:0;line-height:1.83}
+html[lang=ar] #showcase h1 span{top:0}
+.theatre{position:relative;flex:1;container-type:size;background:#340507;color:var(--cream);touch-action:pan-y pinch-zoom;user-select:none}
+.pedestal{position:absolute;inset:0;background:url(assets/stage.webp) center/100% 100% no-repeat;transition:filter .85s}
+.spot{position:absolute;top:82.4%;width:min(42%,100cqh);height:7%;left:50%;transform:translate(-46%,-50%);background:radial-gradient(ellipse closest-side,#170706 3%,#220800b5 53%,transparent);animation:land 1.1s both}
+.products{position:absolute;inset:0;pointer-events:none;animation:settle 1.25s cubic-bezier(.22,.8,.22,1) both}
+.products button{position:absolute;bottom:16.7%;height:min(93cqh,39cqw / var(--aspect));left:50%;translate:-50% 0;aspect-ratio:var(--aspect);opacity:0;filter:drop-shadow(0 .5cqh .34cqh #1e080950);transform-origin:50% 90%}
+.products button.current{pointer-events:auto;opacity:1}
+.products svg,.sample svg{display:block;width:100%;height:100%;pointer-events:none}
+.heroCopy,.sample{position:absolute;top:46%;translate:0 -50%;text-align:start}
+.heroCopy{inset-inline-start:3.7%;width:26%;text-shadow:0 2px 13px #26030544}
+.lookCount{display:flex;align-items:center;gap:1.4vw;font:400 clamp(.67rem,.95vw,1.3rem)/1.5 Manrope,Alexandria,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.lookCount i{height:1px;width:1.5vw;background:currentColor}
+.heroCopy h2{font-size:4.8vw;text-transform:none;letter-spacing:-.048em;margin:1.6vw 0 1.1vw;white-space:nowrap;line-height:1.12}
+.heroCopy.long h2{font-size:3.65vw}
+.heroCopy p,.sample{font:400 clamp(1rem,1.53vw,1.85rem)/1.4 Georgia,Alexandria,serif}
+.heroCopy button{display:inline-flex;align-items:center;justify-content:center;gap:1vw;font-size:clamp(.85rem,1.16vw,1.35rem);padding:.62em 1.5em;background:var(--cream);color:#3b0a09;border-radius:50px;font-weight:700;margin-top:2vw;transition:transform .3s}
+.heroCopy button:hover{transform:translateY(-4px)}
+.sample{inset-inline-end:6.4%;width:min(13.7vw,32cqh);font-size:clamp(.9rem,1.42vw,1.8rem)}
+.sample span{display:block;overflow:hidden;aspect-ratio:1.06;border:1px solid #fff9;margin-bottom:.8em;background:#2f0c0b}
+.sample svg{transition:transform .65s cubic-bezier(.25,.7,.23,1);height:auto}
+@media(hover:hover){.sample:hover svg{transform:scale(1.32)}}
+.sample[aria-pressed=true] svg{transform:scale(1.74)}
+.browse{position:absolute;inset-inline-end:3.6%;bottom:9%;display:flex;gap:1.3vw}
+.browse button{display:grid;place-items:center;border-radius:50%;border:1px solid;width:clamp(44px,3.57vw,72px);aspect-ratio:1;transition:background .25s,color .25s}
+.browse button:hover{background:var(--cream);color:var(--ink)}
+html[lang=ar] .heroCopy h2{font-size:3.5vw;letter-spacing:0}
+html[lang=ar] .lookCount{letter-spacing:0}
+html[lang=ar] .heroCopy p{font-size:1.28vw}
+.journey:not(.unfold) :is(.shutter,.facadeTitle),.journey:not(.unfold) .window:before,.journey:not(.unfold) .window:after{animation-play-state:paused}
+@keyframes settle{from{opacity:0;transform:translateY(-12%)}65%{opacity:1}to{transform:translateY(0)}}
+@keyframes land{from{opacity:0}}
+@media(max-width:900px){header{padding-inline:4vw}.tools{gap:16px}header .action{padding:8px 12px}}
+@media(max-width:740px),(max-aspect-ratio:11/10){
+ #showcase{height:clamp(622px,var(--screen),176vw);min-height:0}
+ #showcase h1{height:12vw;margin:0 3vw}
+ .pedestal{bottom:29%;background-size:162% 100%}
+ .theatre{background:linear-gradient(125deg,#410a0e,#290409)}
+ .products,.spot{height:71%}
+ .products button{height:min(58.5cqh,74cqw / var(--aspect))}
+ .spot{top:58.6%;height:5.2%;width:80%}
+ .heroCopy{top:85%;width:67%;inset-inline-start:5%}
+ .heroCopy h2,.heroCopy.long h2{font-size:clamp(31px,8.3vw,56px);margin:8px 0 5px}
+ .heroCopy p,html[lang=ar] .heroCopy p{font-size:clamp(.9rem,3.7vw,1.3rem)}
+ html[lang=ar] .heroCopy h2{font-size:clamp(25px,6.4vw,46px);margin:3px 0}
+ .lookCount{gap:12px;font-size:.65rem}
+ .heroCopy button{padding:.48em 1.1em;font-size:.86rem;margin-top:13px;gap:10px}
+ .browse{bottom:3.8%;inset-inline-end:4.5%;gap:9px}
+ .browse button{width:42px}
+ .sample{width:clamp(56px,16vw,104px);top:73.6%;translate:0 0;inset-inline-end:5%;font-size:0}
+ .sample span{margin:0}
+}
+@media(max-width:740px){header .action{width:34px;height:34px;padding:0}header .brand{font-size:clamp(.9rem,4.35vw,1.2rem)}.tools{gap:14px}}
+@media(max-height:520px) and (orientation:landscape) and (min-aspect-ratio:13/10){
+ :root{--header:48px}
+ #showcase{height:max(360px,var(--screen))}
+ #showcase h1{height:18%}
+ .pedestal{inset:0;background-size:100% 100%}
+ .products{height:100%}.products button{height:min(91cqh,36cqw / var(--aspect))}
+ .spot{top:82%;width:43%}
+ .sample{top:36%;translate:0 -50%;width:13vw}
+ .heroCopy{top:46%;width:26%;inset-inline-start:4%}
+ .heroCopy h2,.heroCopy.long h2,html[lang=ar] .heroCopy h2{font-size:3.6vw;margin:.4em 0}
+ .heroCopy p,html[lang=ar] .heroCopy p{font-size:1rem}
+ .heroCopy button{margin-top:10px;font-size:.8rem}
+ .lookCount{font-size:9px;gap:6px}
+}
+@media(min-width:741px){header .action svg{display:none}}
+@media(max-width:740px){header .action svg{width:20px;height:20px}.sample{top:73%}}
+@media(max-width:370px){.heroCopy p,html[lang=ar] .heroCopy p{font-size:.82rem}.heroCopy{width:65%}.heroCopy h2{margin-top:5px}.browse{gap:6px}.browse button{width:39px}}
